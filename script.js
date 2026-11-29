@@ -10,6 +10,9 @@
   const GITHUB_API = "https://api.github.com";
   const COVER_ROTATION_INTERVAL_MS = 5000;
   const COVER_CROSSFADE_MS = 1100;
+  const DEFAULT_ALBUM_ROTATION_INTERVAL_SECONDS = 5;
+  const MIN_ALBUM_ROTATION_INTERVAL_SECONDS = 1;
+  const MAX_ALBUM_ROTATION_INTERVAL_SECONDS = 30;
   const PROTECTED_USER_TEXT = new Set([
     "Kerry Xing",
     "KERRY XING",
@@ -37,7 +40,10 @@
     bo: "དྲ་ངོ་འདི་ DeepSeek AI ཀྱིས་རྒྱབ་སྐྱོར་བྱས་པའི་ Codex བརྒྱུད་ནས་བཟོས་པ་རེད།",
     el: "Αυτή η ιστοσελίδα δημιουργήθηκε με το Codex, με υποστήριξη από το DeepSeek AI.",
     ms: "Laman web ini dihasilkan dengan Codex dan disokong oleh DeepSeek AI.",
-    ar: "تم إنشاء هذه الصفحة باستخدام Codex بدعم من DeepSeek AI."
+    ar: "تم إنشاء هذه الصفحة باستخدام Codex بدعم من DeepSeek AI.",
+    kk: "Бұл веб-бет DeepSeek AI қолдауымен Codex арқылы жасалды.",
+    ug: "بۇ تور بەت DeepSeek AI قوللىغان Codex ئارقىلىق ياسالغان.",
+    he: "דף אינטרנט זה נוצר באמצעות Codex בתמיכת DeepSeek AI."
   };
   const TRANSLATION_REQUEST_INTERVAL_MS = 1400;
   const TRANSLATION_RATE_LIMIT_COOLDOWN_MS = 2 * 60 * 60 * 1000;
@@ -474,7 +480,7 @@
       ? language
       : window.KERRY_I18N?.fallback || "zh-CN";
     document.documentElement.lang = state.language;
-    document.documentElement.dir = ["fa", "ar"].includes(state.language)
+    document.documentElement.dir = ["fa", "ar", "ug", "he"].includes(state.language)
       ? "rtl"
       : "ltr";
     document.documentElement.dataset.language = state.language;
@@ -737,6 +743,7 @@
   }
 
   function detectTranslationSource(text) {
+    if (/[\u0590-\u05ff]/u.test(text)) return "he";
     if (/[\u0600-\u06ff]/i.test(text)) {
       return /[\u067e\u0686\u0698\u06af\u06cc\u06a9]/u.test(text) ? "fa" : "ar";
     }
@@ -2718,6 +2725,9 @@
             coverAnimation: ALBUM_COVER_ANIMATIONS.has(album.coverAnimation)
               ? album.coverAnimation
               : "fade",
+            coverRotationIntervalSeconds: normalizeAlbumRotationInterval(
+              album.coverRotationIntervalSeconds
+            ),
             coverPhotoIds: coverPhotoIds.length
               ? coverPhotoIds
               : photos[0]?.id
@@ -3820,6 +3830,9 @@
         coverAnimation: ALBUM_COVER_ANIMATIONS.has(album.coverAnimation)
           ? album.coverAnimation
           : "fade",
+        coverRotationIntervalSeconds: normalizeAlbumRotationInterval(
+          album.coverRotationIntervalSeconds
+        ),
         coverPhotoIds: (
           album.coverPhotoIds?.length
             ? album.coverPhotoIds
@@ -4325,6 +4338,14 @@
       "click",
       openAlbumRotationDialog
     );
+    $("#album-rotation-interval").addEventListener("change", () => {
+      saveAlbumRotationInterval();
+    });
+    $("#album-rotation-interval").addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      saveAlbumRotationInterval();
+    });
     $("#album-rotation-options").addEventListener("click", (event) => {
       const option = event.target.closest("[data-cover-animation]");
       if (!option) return;
@@ -4368,6 +4389,7 @@
       coverPhotoId: null,
       coverPhotoIds: [],
       coverAnimation: "fade",
+      coverRotationIntervalSeconds: DEFAULT_ALBUM_ROTATION_INTERVAL_SECONDS,
       layout: customAlbums.length
         ? {
             x: 0,
@@ -4473,7 +4495,12 @@
       if (slides.length > 1) {
         state.albumRotationTimers.set(
           album.id,
-          startCoverRotation(slides, album.id, album.coverAnimation)
+          startCoverRotation(
+            slides,
+            album.id,
+            album.coverAnimation,
+            album.coverRotationIntervalSeconds
+          )
         );
       }
     } else {
@@ -4711,8 +4738,29 @@
     return covers.length ? covers : [album.photos[0]];
   }
 
-  function startCoverRotation(slides, key, animation = "fade") {
+  function normalizeAlbumRotationInterval(value) {
+    const parsed = Math.round(Number(value));
+    if (!Number.isFinite(parsed)) {
+      return DEFAULT_ALBUM_ROTATION_INTERVAL_SECONDS;
+    }
+    return Math.max(
+      MIN_ALBUM_ROTATION_INTERVAL_SECONDS,
+      Math.min(MAX_ALBUM_ROTATION_INTERVAL_SECONDS, parsed)
+    );
+  }
+
+  function startCoverRotation(
+    slides,
+    key,
+    animation = "fade",
+    intervalSeconds = DEFAULT_ALBUM_ROTATION_INTERVAL_SECONDS
+  ) {
     let index = 0;
+    const intervalMs = normalizeAlbumRotationInterval(intervalSeconds) * 1000;
+    const transitionMs = Math.min(
+      COVER_CROSSFADE_MS,
+      Math.max(240, intervalMs - 100)
+    );
     return window.setInterval(() => {
       if (!state.visibleAlbumCovers.has(key) || document.hidden) return;
       const nextIndex = (index + 1) % slides.length;
@@ -4720,7 +4768,7 @@
       const next = slides[nextIndex];
       next.style.zIndex = "3";
       previous.style.zIndex = "2";
-      animateAlbumCoverSlide(previous, next, animation);
+      animateAlbumCoverSlide(previous, next, animation, transitionMs);
       index = nextIndex;
       window.setTimeout(() => {
         slides.forEach((slide, slideIndex) => {
@@ -4729,11 +4777,16 @@
           slide.style.removeProperty("transform");
           slide.style.removeProperty("opacity");
         });
-      }, COVER_CROSSFADE_MS + 60);
-    }, COVER_ROTATION_INTERVAL_MS);
+      }, transitionMs + 60);
+    }, intervalMs);
   }
 
-  function animateAlbumCoverSlide(previous, next, animation = "fade") {
+  function animateAlbumCoverSlide(
+    previous,
+    next,
+    animation = "fade",
+    duration = COVER_CROSSFADE_MS
+  ) {
     next.getAnimations().forEach((item) => item.cancel());
     previous.getAnimations().forEach((item) => item.cancel());
     next.style.clipPath = "";
@@ -4749,7 +4802,7 @@
           { clipPath: "inset(0 0 0 0)", opacity: 1 }
         ],
         {
-          duration: COVER_CROSSFADE_MS,
+          duration,
           easing: "cubic-bezier(.4,0,.2,1)",
           fill: "forwards"
         }
@@ -4829,12 +4882,12 @@
     next.classList.add("active");
     previous.classList.add("active");
     next.animate(preset.next, {
-      duration: COVER_CROSSFADE_MS,
+      duration,
       easing: "cubic-bezier(.22,.75,.25,1)",
       fill: "forwards"
     });
     const previousAnimation = previous.animate(preset.previous, {
-      duration: COVER_CROSSFADE_MS,
+      duration,
       easing: "cubic-bezier(.22,.75,.25,1)",
       fill: "forwards"
     });
@@ -4960,6 +5013,9 @@
     $("#album-name-edit").value = album.name;
     state.pendingAlbumCoverAnimation = album.coverAnimation || "fade";
     syncAlbumRotationOptions();
+    $("#album-rotation-interval").value = String(
+      normalizeAlbumRotationInterval(album.coverRotationIntervalSeconds)
+    );
     $("#album-size-edit").value = String(album.displayWidth);
     $("#album-size-value").textContent = album.displayWidth + "%";
     $("#album-photo-files").value = "";
@@ -5241,6 +5297,36 @@
       $("#album-size-edit").value = String(previousWidth);
       $("#album-size-value").textContent = previousWidth + "%";
       showToast("设置保存失败。");
+    }
+  }
+
+  async function saveAlbumRotationInterval() {
+    if (!requireAdmin()) return;
+    const album = currentAlbum();
+    const input = $("#album-rotation-interval");
+    if (!album || !input) return;
+    const previous = normalizeAlbumRotationInterval(
+      album.coverRotationIntervalSeconds
+    );
+    const next = normalizeAlbumRotationInterval(input.value);
+    input.value = String(next);
+    if (next === previous) return;
+
+    input.disabled = true;
+    album.coverRotationIntervalSeconds = next;
+    album.updatedAt = new Date().toISOString();
+    try {
+      await publishSharedContent(
+        "Update album cover rotation interval: " + album.name
+      );
+      renderAlbums();
+      showToast("相册轮换间隔已更新为 " + next + " 秒。");
+    } catch (error) {
+      album.coverRotationIntervalSeconds = previous;
+      input.value = String(previous);
+      showToast("轮换间隔保存失败：" + error.message);
+    } finally {
+      input.disabled = false;
     }
   }
 
@@ -7228,7 +7314,10 @@
       bo: ["name:bo"],
       el: ["name:el"],
       ms: ["name:ms"],
-      ar: ["name:ar"]
+      ar: ["name:ar"],
+      kk: ["name:kk"],
+      ug: ["name:ug"],
+      he: ["name:he"]
     };
     const selectedName = [
       "coalesce",

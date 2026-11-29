@@ -191,6 +191,7 @@
     galleryDraftLayouts: new Map(),
     currentPage: "home",
     pageSwitchToken: 0,
+    loadingFinished: false,
     guestbook: [],
     pendingGuestbookDeleteId: "",
     pendingSupabaseDeleteId: "",
@@ -241,7 +242,9 @@
   document.addEventListener("DOMContentLoaded", init);
 
   async function init() {
-    setupDeviceProfile();
+    window.setTimeout(finishLoadingScreen, 12000);
+    try {
+      setupDeviceProfile();
     setupFirstScreenHero();
     await setupLanguage();
     loadSupabaseAdminSession();
@@ -312,6 +315,26 @@
     );
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) scheduleAnimatedMediaActivation();
+    });
+      finishLoadingScreen();
+    } finally {
+      finishLoadingScreen();
+    }
+  }
+
+  function finishLoadingScreen() {
+    if (state.loadingFinished) return;
+    state.loadingFinished = true;
+    const screen = $("#site-loading-screen");
+    if (!screen) return;
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        screen.classList.add("is-leaving");
+        document.body.classList.remove("site-loading");
+        window.setTimeout(() => {
+          screen.remove();
+        }, 620);
+      });
     });
   }
 
@@ -4245,7 +4268,12 @@
 
   function openDialog(dialog) {
     if (!dialog || dialog.open) return;
-    dialog.classList.remove("modal-closing");
+    dialog.classList.remove(
+      "modal-closing",
+      "modal-mobile-closing",
+      "modal-mobile-finished"
+    );
+    document.body.classList.remove("dialog-mobile-closing");
     if (usesMobileDialogLayer()) {
       dialog.show();
     } else {
@@ -4262,18 +4290,55 @@
   }
 
   function closeDialogAnimated(dialog) {
-    if (!dialog?.open || dialog.classList.contains("modal-closing")) return;
+    if (
+      !dialog?.open ||
+      dialog.classList.contains("modal-closing") ||
+      dialog.classList.contains("modal-mobile-closing")
+    ) {
+      return;
+    }
     if (usesMobileDialogLayer()) {
-      dialog.classList.remove("modal-closing");
       dialog.classList.add("modal-mobile-closing");
       const hasAnotherOpenDialog = $$("dialog[open]").some(
         (item) => item !== dialog
       );
       if (!hasAnotherOpenDialog) {
-        document.body.classList.remove("dialog-open");
+        document.body.classList.add("dialog-mobile-closing");
       }
-      if (dialog.open) dialog.close();
-      dialog.classList.remove("modal-mobile-closing");
+      let finished = false;
+      let fallback = 0;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(fallback);
+        dialog.removeEventListener("animationend", onAnimationEnd);
+        dialog.classList.add("modal-mobile-finished");
+        document.body.classList.remove("dialog-mobile-closing");
+        if (!$$("dialog[open]").some((item) => item !== dialog)) {
+          document.body.classList.remove("dialog-open");
+        }
+        window.setTimeout(() => {
+          if (dialog.open) dialog.close();
+          dialog.classList.remove(
+            "modal-mobile-closing",
+            "modal-mobile-finished"
+          );
+          if (!$("dialog[open]")) {
+            document.body.classList.remove("dialog-open");
+          }
+        }, 80);
+      };
+      const onAnimationEnd = (event) => {
+        if (
+          event.target !== dialog ||
+          event.animationName !== "mobile-modal-out"
+        ) {
+          return;
+        }
+        finish();
+      };
+      fallback = window.setTimeout(finish, 260);
+      dialog.addEventListener("animationend", onAnimationEnd);
       return;
     }
     dialog.classList.add("modal-closing");

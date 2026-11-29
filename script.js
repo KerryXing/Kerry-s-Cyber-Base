@@ -4245,11 +4245,37 @@
 
   function closeDialogAnimated(dialog) {
     if (!dialog?.open || dialog.classList.contains("modal-closing")) return;
+    const useImmediateClose =
+      document.body.classList.contains("device-phone") ||
+      window.matchMedia("(pointer: coarse)").matches;
+    if (useImmediateClose) {
+      dialog.classList.remove("modal-closing");
+      dialog.close();
+      if (!$("dialog[open]")) {
+        document.body.classList.remove("dialog-open");
+      }
+      return;
+    }
     dialog.classList.add("modal-closing");
-    window.setTimeout(() => {
+    let finished = false;
+    let fallback = 0;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(fallback);
+      dialog.removeEventListener("animationend", onAnimationEnd);
       dialog.classList.remove("modal-closing");
       if (dialog.open) dialog.close();
-    }, 170);
+      if (!$("dialog[open]")) {
+        document.body.classList.remove("dialog-open");
+      }
+    };
+    const onAnimationEnd = (event) => {
+      if (event.target !== dialog || event.animationName !== "modal-out") return;
+      finish();
+    };
+    fallback = window.setTimeout(finish, 240);
+    dialog.addEventListener("animationend", onAnimationEnd);
   }
 
   async function openDB() {

@@ -4224,6 +4224,13 @@
       });
     });
 
+    $("#mobile-dialog-backdrop")?.addEventListener("click", () => {
+      const openDialog = $$("dialog[open]")
+        .filter((dialog) => !dialog.classList.contains("modal-mobile-closing"))
+        .pop();
+      if (openDialog) closeDialogAnimated(openDialog);
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         const openDialog = $$("dialog[open]").pop();
@@ -4239,16 +4246,24 @@
   function openDialog(dialog) {
     if (!dialog || dialog.open) return;
     dialog.classList.remove("modal-closing");
-    dialog.showModal();
+    if (usesMobileDialogLayer()) {
+      dialog.show();
+    } else {
+      dialog.showModal();
+    }
     document.body.classList.add("dialog-open");
+  }
+
+  function usesMobileDialogLayer() {
+    return (
+      document.body.classList.contains("device-phone") ||
+      window.matchMedia("(pointer: coarse)").matches
+    );
   }
 
   function closeDialogAnimated(dialog) {
     if (!dialog?.open || dialog.classList.contains("modal-closing")) return;
-    const useImmediateClose =
-      document.body.classList.contains("device-phone") ||
-      window.matchMedia("(pointer: coarse)").matches;
-    if (useImmediateClose) {
+    if (usesMobileDialogLayer()) {
       dialog.classList.remove("modal-closing");
       dialog.classList.add("modal-mobile-closing");
       const hasAnotherOpenDialog = $$("dialog[open]").some(
@@ -4257,15 +4272,8 @@
       if (!hasAnotherOpenDialog) {
         document.body.classList.remove("dialog-open");
       }
-      window.requestAnimationFrame(() => {
-        window.setTimeout(() => {
-          if (dialog.open) dialog.close();
-          dialog.classList.remove("modal-mobile-closing");
-          if (!$("dialog[open]")) {
-            document.body.classList.remove("dialog-open");
-          }
-        }, 0);
-      });
+      if (dialog.open) dialog.close();
+      dialog.classList.remove("modal-mobile-closing");
       return;
     }
     dialog.classList.add("modal-closing");

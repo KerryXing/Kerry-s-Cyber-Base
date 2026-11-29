@@ -6520,10 +6520,26 @@ html[data-theme="easter"] .password-fields input {
 }
 
 @media (max-width: 820px), (pointer: coarse) {
-  .modal::backdrop {
+  body.dialog-open::before {
+    position: fixed;
+    z-index: 700;
+    inset: 0;
+    content: "";
     background: rgba(4, 12, 20, 0.76);
+    pointer-events: none;
+  }
+
+  .modal::backdrop {
+    background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+
+  .modal.modal-mobile-closing {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    animation: none !important;
   }
 }
 

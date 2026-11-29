@@ -4250,10 +4250,22 @@
       window.matchMedia("(pointer: coarse)").matches;
     if (useImmediateClose) {
       dialog.classList.remove("modal-closing");
-      dialog.close();
-      if (!$("dialog[open]")) {
+      dialog.classList.add("modal-mobile-closing");
+      const hasAnotherOpenDialog = $$("dialog[open]").some(
+        (item) => item !== dialog
+      );
+      if (!hasAnotherOpenDialog) {
         document.body.classList.remove("dialog-open");
       }
+      window.requestAnimationFrame(() => {
+        window.setTimeout(() => {
+          if (dialog.open) dialog.close();
+          dialog.classList.remove("modal-mobile-closing");
+          if (!$("dialog[open]")) {
+            document.body.classList.remove("dialog-open");
+          }
+        }, 0);
+      });
       return;
     }
     dialog.classList.add("modal-closing");

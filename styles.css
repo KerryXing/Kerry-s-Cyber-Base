@@ -2646,6 +2646,27 @@ input[type="range"] {
   font-weight: 500;
 }
 
+.language-disclaimer {
+  display: grid;
+  margin-top: 30px;
+  padding-top: 18px;
+  gap: 8px;
+  color: var(--faint);
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.7;
+  text-align: start;
+}
+
+.language-disclaimer p {
+  margin: 0;
+}
+
+.language-disclaimer p:first-child {
+  color: var(--muted);
+  font-weight: 600;
+}
+
 .lightbox {
   width: min(calc(100% - 48px), 1160px);
   background: #091827;

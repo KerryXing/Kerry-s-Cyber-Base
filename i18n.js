@@ -626,3 +626,91 @@ Object.entries({
   window.KERRY_I18N.dict[code]["轮换间隔"] = label;
   window.KERRY_I18N.dict[code]["秒"] = unit;
 });
+
+Object.entries({
+  "zh-TW": [
+    "部分語言尚未完全覆蓋，敬請期待",
+    "本網頁翻譯部分為機器翻譯，內容可能存在偏差，請仔細甄別"
+  ],
+  en: [
+    "Some languages are not fully covered yet. Stay tuned.",
+    "Parts of this website are machine-translated and may contain inaccuracies. Please review them carefully."
+  ],
+  ja: [
+    "一部の言語はまだ完全には対応していません。今後の対応をお待ちください。",
+    "このウェブサイトの翻訳の一部は機械翻訳です。内容に誤りがある場合がありますので、ご注意ください。"
+  ],
+  es: [
+    "Algunos idiomas aún no están completamente disponibles. Próximamente.",
+    "Parte de la traducción de este sitio web es automática y puede contener errores. Revísala con atención."
+  ],
+  ko: [
+    "일부 언어는 아직 완전히 지원되지 않습니다. 곧 제공될 예정입니다.",
+    "이 웹사이트의 일부 번역은 기계 번역이며 내용에 오류가 있을 수 있으니 주의해 주세요."
+  ],
+  ru: [
+    "Некоторые языки ещё не полностью поддерживаются. Следите за обновлениями.",
+    "Часть перевода на этом сайте выполнена машинно и может содержать неточности. Пожалуйста, проверяйте информацию."
+  ],
+  de: [
+    "Einige Sprachen sind noch nicht vollständig verfügbar. Weitere folgen.",
+    "Teile der Übersetzung dieser Website wurden maschinell erstellt und können Ungenauigkeiten enthalten. Bitte sorgfältig prüfen."
+  ],
+  fa: [
+    "برخی زبان‌ها هنوز به‌طور کامل پشتیبانی نمی‌شوند؛ به‌زودی.",
+    "بخشی از ترجمه این وب‌سایت ماشینی است و ممکن است نادرست باشد. لطفاً با دقت بررسی کنید."
+  ],
+  fr: [
+    "Certaines langues ne sont pas encore entièrement prises en charge. À venir.",
+    "Une partie de la traduction de ce site est automatique et peut contenir des inexactitudes. Merci de vérifier attentivement."
+  ],
+  id: [
+    "Beberapa bahasa belum sepenuhnya didukung. Nantikan pembaruannya.",
+    "Sebagian terjemahan situs ini menggunakan terjemahan mesin dan mungkin kurang akurat. Mohon periksa dengan cermat."
+  ],
+  th: [
+    "บางภาษายังไม่ครอบคลุมทั้งหมด โปรดรอติดตาม",
+    "ส่วนหนึ่งของเว็บไซต์นี้แปลด้วยเครื่องและอาจมีความคลาดเคลื่อน โปรดตรวจสอบอย่างละเอียด"
+  ],
+  vi: [
+    "Một số ngôn ngữ vẫn chưa được hỗ trợ đầy đủ. Vui lòng chờ cập nhật.",
+    "Một phần bản dịch của trang web này được dịch bằng máy và có thể có sai sót. Vui lòng kiểm tra kỹ."
+  ],
+  pt: [
+    "Alguns idiomas ainda não estão totalmente disponíveis. Em breve.",
+    "Parte da tradução deste site é automática e pode conter imprecisões. Verifique com atenção."
+  ],
+  bo: [
+    "སྐད་ཡིག་འགའ་ཞིག་ད་དུང་ཡོངས་སུ་མ་ཁྱབ་པས། རྒྱུན་སྐྱོང་གནང་རོགས།",
+    "དྲ་ངོ་འདིའི་སྐད་བསྒྱུར་ཕྱེད་ཀ་ནི་འཕྲུལ་ཆས་ཀྱིས་བསྒྱུར་བ་ཡིན་པས། ནང་དོན་ལ་འཛོལ་བ་ཡོད་སྲིད། ཞིབ་ཏུ་བརྟག་དཔྱད་གནང་རོགས།"
+  ],
+  el: [
+    "Ορισμένες γλώσσες δεν υποστηρίζονται ακόμη πλήρως. Περισσότερες θα προστεθούν σύντομα.",
+    "Μέρος της μετάφρασης αυτού του ιστότοπου είναι μηχανικό και ενδέχεται να περιέχει ανακρίβειες. Ελέγξτε προσεκτικά."
+  ],
+  ms: [
+    "Sesetengah bahasa belum disokong sepenuhnya. Nantikan kemas kini.",
+    "Sebahagian terjemahan laman ini menggunakan terjemahan mesin dan mungkin kurang tepat. Sila semak dengan teliti."
+  ],
+  ar: [
+    "بعض اللغات لم تتم تغطيتها بالكامل بعد. ترقبوا التحديثات.",
+    "جزء من ترجمة هذا الموقع تم بواسطة الترجمة الآلية وقد يحتوي على أخطاء. يرجى التحقق بعناية."
+  ],
+  kk: [
+    "Кейбір тілдер әлі толық қамтылмаған. Жаңартуларды күтіңіз.",
+    "Бұл сайттың аудармасының бір бөлігі машиналық аударма болып табылады және қателер болуы мүмкін. Мұқият тексеріңіз."
+  ],
+  ug: [
+    "بەزى تىللار تېخى تولۇق قاپلانمىدى. يېڭىلانمىنى ساقلاڭ.",
+    "بۇ تور بەتنىڭ بىر قىسمى ماشىنا تەرجىمە قىلىنغان بولۇپ، خاتالىق بولۇشى مۇمكىن. دىققەت بىلەن تەكشۈرۈڭ."
+  ],
+  he: [
+    "חלק מהשפות עדיין אינן נתמכות במלואן. עדכונים בקרוב.",
+    "חלק מהתרגום באתר זה הוא תרגום מכונה ועלול להכיל אי־דיוקים. אנא בדקו בקפידה."
+  ]
+}).forEach(([code, [coverage, machineTranslation]]) => {
+  window.KERRY_I18N.dict[code] ||= {};
+  window.KERRY_I18N.dict[code]["部分语言尚未完全覆盖，敬请期待"] = coverage;
+  window.KERRY_I18N.dict[code]["本网页翻译部分为机翻，内容可能存在偏差，请仔细甄别"] =
+    machineTranslation;
+});

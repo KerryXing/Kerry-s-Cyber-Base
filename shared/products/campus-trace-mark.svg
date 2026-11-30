@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="学迹 CampusTrace">
+  <rect x="4" y="4" width="120" height="120" rx="34" fill="#171f2e"/>
+  <rect x="5" y="5" width="118" height="118" rx="33" fill="none" stroke="#f4ede1" stroke-opacity=".16" stroke-width="2"/>
+  <text x="64" y="78" fill="#f4ede1" font-family="Songti SC, Noto Serif SC, Source Han Serif SC, Georgia, serif" font-size="36" font-weight="600" letter-spacing="2" text-anchor="middle">学迹</text>
+</svg>

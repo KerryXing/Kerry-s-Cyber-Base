@@ -242,7 +242,7 @@
   document.addEventListener("DOMContentLoaded", init);
 
   async function init() {
-    window.setTimeout(finishLoadingScreen, 12000);
+    window.setTimeout(showLoadingSlowHint, 10000);
     try {
       setupDeviceProfile();
     setupFirstScreenHero();
@@ -336,6 +336,12 @@
         }, 620);
       });
     });
+  }
+
+  function showLoadingSlowHint() {
+    if (state.loadingFinished) return;
+    const hint = $("#site-loading-delay-hint");
+    if (hint) hint.hidden = false;
   }
 
   function setupDeviceProfile() {

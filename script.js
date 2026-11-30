@@ -84,6 +84,13 @@
     "flip-vertical",
     "page-transition"
   ]);
+  const PRODUCT_ACCENTS = new Set([
+    "blue",
+    "coral",
+    "emerald",
+    "violet",
+    "gold"
+  ]);
   const THEME_META = {
     "deep-blue": { name: "深蓝", color: "#0b192a" },
     "light-blue": { name: "浅蓝", color: "#d8edf9" },
@@ -146,6 +153,7 @@
     attributes: [],
     tagGroups: [],
     contactGroups: [],
+    products: [],
     legacyDecks: [],
     currentAlbumId: null,
     currentDeckId: null,
@@ -258,6 +266,7 @@
     setupGallery();
     setupGuestbook();
     setupFootprints();
+    setupProducts();
     setupProfileEditor();
     setupContactEditor();
     setupReportAccess();
@@ -304,6 +313,7 @@
     renderAlbums();
     renderGuestbook();
     renderFootprints();
+    renderProducts();
     renderDeckLibrary();
     await resumeAdminSession();
     applyLanguageToDom();
@@ -971,7 +981,12 @@
       ".contact-group-items b",
       ".album-photo-footer .renameable-photo-title",
       ".footprint-card-info > strong",
-      ".deck-list-item > strong"
+      ".deck-list-item > strong",
+      ".product-title",
+      ".product-description",
+      ".product-year",
+      ".product-category",
+      ".product-status"
     ];
     const elements = $$(selectors.join(","), root);
     let cursor = 0;
@@ -1614,6 +1629,54 @@
         ]
       }
     ];
+  }
+
+  function defaultProducts() {
+    return [
+      {
+        id: "product-campus-trace",
+        title: "学迹 CampusTrace",
+        description:
+          "把课程项目、科研经历、社团活动和个人作品整理成一份可浏览、可筛选、可分享的学生数字档案。",
+        url: "https://campus-trace-xqzhcxa9zp2.qoder.zone/",
+        year: "2026",
+        category: "学生数字档案",
+        status: "Qoder 参赛作品",
+        accent: "emerald",
+        createdAt: "2026-01-01T00:00:00.000Z"
+      }
+    ];
+  }
+
+  function normalizeProductUrl(value) {
+    const text = String(value || "").trim();
+    if (!text) return "";
+    try {
+      const parsed = new URL(
+        /^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : "https://" + text
+      );
+      return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function sanitizeProductRecord(item, index = 0) {
+    const accents = [...PRODUCT_ACCENTS];
+    const accent = PRODUCT_ACCENTS.has(item?.accent)
+      ? item.accent
+      : accents[index % accents.length];
+    return {
+      id: String(item?.id || createId("product")),
+      title: String(item?.title || "").trim(),
+      description: String(item?.description || "").trim(),
+      url: normalizeProductUrl(item?.url),
+      year: String(item?.year || "").trim(),
+      category: String(item?.category || "").trim(),
+      status: String(item?.status || "在线产品").trim(),
+      accent,
+      createdAt: String(item?.createdAt || new Date().toISOString())
+    };
   }
 
   function renderProfileContent() {
@@ -2719,6 +2782,11 @@
             : []
         }))
       : defaultContactGroups();
+    state.products = Array.isArray(content.products)
+      ? content.products.map((item, index) =>
+          sanitizeProductRecord(item, index)
+        )
+      : defaultProducts();
     state.albums = Array.isArray(content.albums)
       ? content.albums.map((album) => {
           const photos = Array.isArray(album.photos)
@@ -3632,6 +3700,11 @@
       state.footprints = Array.isArray(content.footprints)
         ? content.footprints.map((item) => sanitizeFootprintRecord(item))
         : state.footprints;
+      state.products = Array.isArray(content.products)
+        ? content.products.map((item, index) =>
+            sanitizeProductRecord(item, index)
+          )
+        : state.products;
       if (options.includeReports) state.legacyDecks = [];
       state.pendingHeroMedia = null;
       state.pendingHeroItems = [];
@@ -3945,6 +4018,9 @@
       attributes: state.attributes,
       tagGroups: state.tagGroups,
       contactGroups: state.contactGroups,
+      products: (state.products || []).map((item, index) =>
+        sanitizeProductRecord(item, index)
+      ),
       albums,
       footprints,
       decks: reportAccess ? [] : legacyDecks,
@@ -4126,6 +4202,8 @@
         if (target.dataset.pageView === "footprints") {
           ensureFootprintsMap();
           state.footprintMap?.resize();
+        } else if (target.dataset.pageView === "products") {
+          renderProducts();
         } else if (target.dataset.pageView === "guestbook") {
           renderGuestbook();
         }
@@ -7800,6 +7878,184 @@
     } finally {
       button.disabled = false;
     }
+  }
+
+  function setupProducts() {
+    $("#open-product-editor").addEventListener("click", openProductEditor);
+    $("#product-form").addEventListener("submit", createProduct);
+  }
+
+  function openProductEditor() {
+    if (!requireAdmin()) return;
+    const form = $("#product-form");
+    form.reset();
+    $("#product-year").value = String(new Date().getFullYear());
+    $("#product-category").value = "项目与产品";
+    $("#product-editor-status").textContent = "";
+    openDialog($("#product-editor-dialog"));
+    window.setTimeout(() => $("#product-name").focus(), 60);
+  }
+
+  async function createProduct(event) {
+    event.preventDefault();
+    if (!requireAdmin()) return;
+    const title = $("#product-name").value.trim();
+    const description = $("#product-description").value.trim();
+    const url = normalizeProductUrl($("#product-url").value);
+    const status = $("#product-editor-status");
+    const button = $("#save-product");
+    if (!title || !description) {
+      status.textContent = "请填写产品名称和产品介绍。";
+      return;
+    }
+    if (!url) {
+      status.textContent = "请输入有效的 http 或 https 产品链接。";
+      return;
+    }
+    const accents = [...PRODUCT_ACCENTS];
+    const product = sanitizeProductRecord({
+      id: createId("product"),
+      title,
+      description,
+      url,
+      year: $("#product-year").value.trim(),
+      category: $("#product-category").value.trim() || "项目与产品",
+      status: "在线产品",
+      accent: accents[state.products.length % accents.length],
+      createdAt: new Date().toISOString()
+    });
+    const previous = state.products;
+    state.products = [product, ...state.products];
+    button.disabled = true;
+    status.textContent = "正在发布产品...";
+    try {
+      await publishSharedContent("Add product: " + product.title);
+      closeDialogAnimated($("#product-editor-dialog"));
+      renderProducts();
+      showToast("产品已添加并发布。");
+    } catch (error) {
+      state.products = previous;
+      status.textContent = "发布失败：" + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function deleteProduct(productId) {
+    if (!requireAdmin()) return;
+    const product = state.products.find((item) => item.id === productId);
+    if (!product) return;
+    const confirmed = window.confirm(
+      translateUiText("删除这个产品？") + "\n" + product.title
+    );
+    if (!confirmed) return;
+    const previous = state.products;
+    state.products = state.products.filter((item) => item.id !== productId);
+    try {
+      await publishSharedContent("Delete product: " + product.title);
+      renderProducts();
+      showToast("产品已删除并发布。");
+    } catch (error) {
+      state.products = previous;
+      showToast("产品删除失败：" + error.message);
+    }
+  }
+
+  function renderProducts() {
+    const grid = $("#product-grid");
+    const empty = $("#product-empty");
+    if (!grid || !empty) return;
+    const products = (state.products || []).map((item, index) =>
+      sanitizeProductRecord(item, index)
+    );
+    state.products = products;
+    empty.hidden = products.length > 0;
+    grid.hidden = products.length === 0;
+    grid.replaceChildren(
+      ...products.map((product, index) =>
+        createProductCard(product, index)
+      )
+    );
+    applyLanguageToDom(grid);
+    void translateUserContentDom(grid);
+    observeRevealElements(grid);
+  }
+
+  function createProductCard(product, index) {
+    const card = document.createElement("article");
+    card.className =
+      "product-card reveal product-accent-" + product.accent;
+    card.dataset.productId = product.id;
+    card.tabIndex = product.url ? 0 : -1;
+    card.setAttribute("role", product.url ? "link" : "group");
+
+    const visual = document.createElement("div");
+    visual.className = "product-card-visual";
+    const number = document.createElement("span");
+    number.className = "product-index";
+    number.textContent = String(index + 1).padStart(2, "0");
+    const category = document.createElement("span");
+    category.className = "product-category";
+    category.textContent = product.category || "项目与产品";
+    visual.append(number, category);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "product-delete admin-only";
+    remove.setAttribute("aria-label", "删除产品");
+    remove.textContent = "×";
+    remove.addEventListener("click", (event) => {
+      event.stopPropagation();
+      deleteProduct(product.id);
+    });
+    remove.addEventListener("pointerdown", (event) => event.stopPropagation());
+    visual.append(remove);
+
+    const body = document.createElement("div");
+    body.className = "product-card-body";
+    const year = document.createElement("span");
+    year.className = "product-year";
+    year.textContent = product.year || "";
+    const title = document.createElement("h3");
+    title.className = "product-title";
+    title.textContent = product.title;
+    const description = document.createElement("p");
+    description.className = "product-description";
+    description.textContent = product.description;
+    const footer = document.createElement("div");
+    footer.className = "product-card-footer";
+    const link = document.createElement(product.url ? "a" : "span");
+    link.className = "product-open-link";
+    if (product.url) {
+      link.href = product.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+    link.textContent = "查看项目";
+    const arrow = document.createElement("span");
+    arrow.className = "product-link-arrow";
+    arrow.textContent = "→";
+    link.append(arrow);
+    const badge = document.createElement("span");
+    badge.className = "product-status";
+    badge.textContent = product.status || "在线产品";
+    footer.append(link, badge);
+    body.append(year, title, description, footer);
+    card.append(visual, body);
+
+    if (product.url) {
+      const open = () => window.open(product.url, "_blank", "noopener,noreferrer");
+      card.addEventListener("click", (event) => {
+        if (event.target.closest(".product-delete, a")) return;
+        open();
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        open();
+      });
+    }
+    return card;
   }
 
   function setupDeck() {

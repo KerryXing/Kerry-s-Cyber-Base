@@ -714,3 +714,170 @@ Object.entries({
   window.KERRY_I18N.dict[code]["本网页翻译部分为机翻，内容可能存在偏差，请仔细甄别"] =
     machineTranslation;
 });
+
+const productUiKeys = [
+  "其他产品",
+  "添加产品",
+  "添加新产品",
+  "还没有产品",
+  "已发布的网页产品与实验项目会展示在这里。",
+  "查看项目",
+  "产品名称",
+  "产品介绍",
+  "产品链接",
+  "年份",
+  "分类",
+  "保存产品",
+  "删除这个产品？"
+];
+Object.entries({
+  "zh-TW": [
+    "其他產品", "新增產品", "新增產品", "還沒有產品",
+    "已發佈的網頁產品與實驗項目會展示在這裡。", "查看項目",
+    "產品名稱", "產品介紹", "產品連結", "年份", "分類",
+    "儲存產品", "刪除這個產品？"
+  ],
+  en: [
+    "Other products", "Add product", "Add new product", "No products yet",
+    "Published web products and experimental projects will appear here.",
+    "View project", "Product name", "Product description", "Product URL",
+    "Year", "Category", "Save product", "Delete this product?"
+  ],
+  ja: [
+    "その他のプロダクト", "プロダクトを追加", "新しいプロダクトを追加",
+    "プロダクトはまだありません",
+    "公開中のWebプロダクトや実験プロジェクトがここに表示されます。",
+    "プロジェクトを見る", "プロダクト名", "プロダクト紹介", "プロダクトURL",
+    "年", "カテゴリー", "プロダクトを保存", "このプロダクトを削除しますか？"
+  ],
+  es: [
+    "Otros productos", "Añadir producto", "Añadir nuevo producto",
+    "Aún no hay productos",
+    "Los productos web y proyectos experimentales publicados aparecerán aquí.",
+    "Ver proyecto", "Nombre del producto", "Descripción del producto",
+    "URL del producto", "Año", "Categoría", "Guardar producto",
+    "¿Eliminar este producto?"
+  ],
+  ko: [
+    "기타 프로덕트", "프로덕트 추가", "새 프로덕트 추가",
+    "아직 프로덕트가 없습니다",
+    "공개된 웹 프로덕트와 실험 프로젝트가 여기에 표시됩니다.",
+    "프로젝트 보기", "프로덕트 이름", "프로덕트 소개", "프로덕트 URL",
+    "연도", "카테고리", "프로덕트 저장", "이 프로덕트를 삭제할까요?"
+  ],
+  ru: [
+    "Другие продукты", "Добавить продукт", "Добавить новый продукт",
+    "Продуктов пока нет",
+    "Опубликованные веб-продукты и экспериментальные проекты появятся здесь.",
+    "Открыть проект", "Название продукта", "Описание продукта",
+    "Ссылка на продукт", "Год", "Категория", "Сохранить продукт",
+    "Удалить этот продукт?"
+  ],
+  de: [
+    "Weitere Produkte", "Produkt hinzufügen", "Neues Produkt hinzufügen",
+    "Noch keine Produkte",
+    "Veröffentlichte Webprodukte und experimentelle Projekte erscheinen hier.",
+    "Projekt ansehen", "Produktname", "Produktbeschreibung",
+    "Produkt-URL", "Jahr", "Kategorie", "Produkt speichern",
+    "Dieses Produkt löschen?"
+  ],
+  fa: [
+    "محصولات دیگر", "افزودن محصول", "افزودن محصول جدید",
+    "هنوز محصولی وجود ندارد",
+    "محصولات وب و پروژه‌های آزمایشی منتشرشده در اینجا نمایش داده می‌شوند.",
+    "مشاهده پروژه", "نام محصول", "توضیحات محصول", "پیوند محصول",
+    "سال", "دسته‌بندی", "ذخیره محصول", "این محصول حذف شود؟"
+  ],
+  fr: [
+    "Autres produits", "Ajouter un produit", "Ajouter un nouveau produit",
+    "Aucun produit pour le moment",
+    "Les produits web et projets expérimentaux publiés apparaîtront ici.",
+    "Voir le projet", "Nom du produit", "Description du produit",
+    "URL du produit", "Année", "Catégorie", "Enregistrer le produit",
+    "Supprimer ce produit ?"
+  ],
+  id: [
+    "Produk lainnya", "Tambah produk", "Tambah produk baru",
+    "Belum ada produk",
+    "Produk web dan proyek eksperimental yang telah diterbitkan akan tampil di sini.",
+    "Lihat proyek", "Nama produk", "Deskripsi produk", "URL produk",
+    "Tahun", "Kategori", "Simpan produk", "Hapus produk ini?"
+  ],
+  th: [
+    "ผลิตภัณฑ์อื่น ๆ", "เพิ่มผลิตภัณฑ์", "เพิ่มผลิตภัณฑ์ใหม่",
+    "ยังไม่มีผลิตภัณฑ์",
+    "ผลิตภัณฑ์เว็บและโครงการทดลองที่เผยแพร่แล้วจะแสดงที่นี่",
+    "ดูโครงการ", "ชื่อผลิตภัณฑ์", "คำอธิบายผลิตภัณฑ์", "ลิงก์ผลิตภัณฑ์",
+    "ปี", "หมวดหมู่", "บันทึกผลิตภัณฑ์", "ลบผลิตภัณฑ์นี้หรือไม่?"
+  ],
+  vi: [
+    "Sản phẩm khác", "Thêm sản phẩm", "Thêm sản phẩm mới",
+    "Chưa có sản phẩm",
+    "Các sản phẩm web và dự án thử nghiệm đã xuất bản sẽ xuất hiện tại đây.",
+    "Xem dự án", "Tên sản phẩm", "Giới thiệu sản phẩm", "URL sản phẩm",
+    "Năm", "Danh mục", "Lưu sản phẩm", "Xóa sản phẩm này?"
+  ],
+  pt: [
+    "Outros produtos", "Adicionar produto", "Adicionar novo produto",
+    "Ainda não há produtos",
+    "Produtos web e projetos experimentais publicados aparecerão aqui.",
+    "Ver projeto", "Nome do produto", "Descrição do produto", "URL do produto",
+    "Ano", "Categoria", "Salvar produto", "Excluir este produto?"
+  ],
+  bo: [
+    "ཐོན་རྫས་གཞན་དག", "ཐོན་རྫས་སྣོན་པ", "ཐོན་རྫས་གསར་པ་སྣོན་པ",
+    "ད་དུང་ཐོན་རྫས་མེད",
+    "དྲ་རྒྱའི་ཐོན་རྫས་དང་ཚོད་ལྟའི་ལས་འཆར་བཀྲམ་པ་དག་འདིར་མངོན་ངེས།",
+    "ལས་འཆར་ལ་ལྟ་བ", "ཐོན་རྫས་ཀྱི་མིང", "ཐོན་རྫས་ངོ་སྤྲོད",
+    "ཐོན་རྫས་ཀྱི་སྦྲེལ་ཐག", "ལོ་", "རིགས", "ཐོན་རྫས་ཉར་བ", "ཐོན་རྫས་འདི་བསུབ་དགོས་སམ？"
+  ],
+  el: [
+    "Άλλα προϊόντα", "Προσθήκη προϊόντος", "Προσθήκη νέου προϊόντος",
+    "Δεν υπάρχουν προϊόντα ακόμη",
+    "Τα δημοσιευμένα web προϊόντα και πειραματικά έργα θα εμφανίζονται εδώ.",
+    "Προβολή έργου", "Όνομα προϊόντος", "Περιγραφή προϊόντος",
+    "URL προϊόντος", "Έτος", "Κατηγορία", "Αποθήκευση προϊόντος",
+    "Διαγραφή αυτού του προϊόντος;"
+  ],
+  ms: [
+    "Produk lain", "Tambah produk", "Tambah produk baharu",
+    "Belum ada produk",
+    "Produk web dan projek eksperimen yang diterbitkan akan dipaparkan di sini.",
+    "Lihat projek", "Nama produk", "Penerangan produk", "URL produk",
+    "Tahun", "Kategori", "Simpan produk", "Padam produk ini?"
+  ],
+  ar: [
+    "منتجات أخرى", "إضافة منتج", "إضافة منتج جديد",
+    "لا توجد منتجات بعد",
+    "ستظهر هنا منتجات الويب والمشاريع التجريبية المنشورة.",
+    "عرض المشروع", "اسم المنتج", "وصف المنتج", "رابط المنتج",
+    "السنة", "الفئة", "حفظ المنتج", "حذف هذا المنتج؟"
+  ],
+  kk: [
+    "Басқа өнімдер", "Өнім қосу", "Жаңа өнім қосу",
+    "Әзірге өнім жоқ",
+    "Жарияланған веб-өнімдер мен эксперименттік жобалар осында көрсетіледі.",
+    "Жобаны көру", "Өнім атауы", "Өнім сипаттамасы", "Өнім сілтемесі",
+    "Жыл", "Санат", "Өнімді сақтау", "Бұл өнімді жою керек пе?"
+  ],
+  ug: [
+    "باشقا مەھسۇلاتلار", "مەھسۇلات قوشۇش", "يېڭى مەھسۇلات قوشۇش",
+    "تېخى مەھسۇلات يوق",
+    "ئېلان قىلىنغان تور مەھسۇلاتلىرى ۋە تەجرىبە تۈرلىرى بۇ يەردە كۆرسىتىلىدۇ.",
+    "تۈرنى كۆرۈش", "مەھسۇلات نامى", "مەھسۇلات چۈشەندۈرۈشى",
+    "مەھسۇلات ئادرېسى", "يىل", "تۈر", "مەھسۇلاتنى ساقلاش",
+    "بۇ مەھسۇلات ئۆچۈرۈلسۇنمۇ؟"
+  ],
+  he: [
+    "מוצרים נוספים", "הוספת מוצר", "הוספת מוצר חדש",
+    "אין מוצרים עדיין",
+    "מוצרי אינטרנט ופרויקטים ניסיוניים שפורסמו יופיעו כאן.",
+    "צפייה בפרויקט", "שם המוצר", "תיאור המוצר", "כתובת המוצר",
+    "שנה", "קטגוריה", "שמירת מוצר", "למחוק את המוצר הזה?"
+  ]
+}).forEach(([code, values]) => {
+  window.KERRY_I18N.dict[code] ||= {};
+  productUiKeys.forEach((key, index) => {
+    window.KERRY_I18N.dict[code][key] = values[index];
+  });
+});

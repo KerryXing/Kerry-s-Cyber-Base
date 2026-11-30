@@ -1643,6 +1643,7 @@
         category: "学生数字档案",
         status: "Qoder 参赛作品",
         accent: "emerald",
+        logo: "shared/products/campus-trace-mark.svg",
         createdAt: "2026-01-01T00:00:00.000Z"
       }
     ];
@@ -1666,8 +1667,13 @@
     const accent = PRODUCT_ACCENTS.has(item?.accent)
       ? item.accent
       : accents[index % accents.length];
+    const id = String(item?.id || createId("product"));
+    const isCampusTrace =
+      id === "product-campus-trace" ||
+      /campus[\s-]*trace/i.test(String(item?.title || "")) ||
+      /campus-trace/i.test(String(item?.url || ""));
     return {
-      id: String(item?.id || createId("product")),
+      id,
       title: String(item?.title || "").trim(),
       description: String(item?.description || "").trim(),
       url: normalizeProductUrl(item?.url),
@@ -1675,6 +1681,10 @@
       category: String(item?.category || "").trim(),
       status: String(item?.status || "在线产品").trim(),
       accent,
+      logo: String(
+        item?.logo ||
+          (isCampusTrace ? "shared/products/campus-trace-mark.svg" : "")
+      ),
       createdAt: String(item?.createdAt || new Date().toISOString())
     };
   }
@@ -7998,6 +8008,18 @@
     category.className = "product-category";
     category.textContent = product.category || "项目与产品";
     visual.append(number, category);
+
+    if (product.logo) {
+      visual.classList.add("has-product-logo");
+      const logo = document.createElement("img");
+      logo.className = "product-card-logo";
+      logo.src = new URL(product.logo, document.baseURI).href;
+      logo.alt = "";
+      logo.loading = "lazy";
+      logo.decoding = "async";
+      logo.draggable = false;
+      visual.append(logo);
+    }
 
     const remove = document.createElement("button");
     remove.type = "button";

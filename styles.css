@@ -8974,6 +8974,39 @@ html[data-theme="double-ninth"] .scene-double-ninth {
   background: linear-gradient(145deg, #073c35, #087751 58%, #8dd7b1);
 }
 
+.product-card-visual.has-product-logo {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(244, 237, 225, 0.14), transparent 42%),
+    linear-gradient(145deg, #111927, #171f2e 58%, #26334a);
+}
+
+.product-card-visual.has-product-logo::before {
+  opacity: 0.16;
+}
+
+.product-card-visual.has-product-logo::after {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(244, 237, 225, 0.13), transparent 34%),
+    linear-gradient(180deg, transparent 58%, rgba(3, 8, 16, 0.32));
+}
+
+.product-card-logo {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(42%, 158px);
+  height: auto;
+  user-select: none;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.32));
+  transform: translate(-50%, -56%);
+  transition: transform 220ms ease;
+}
+
+.product-card:hover .product-card-logo {
+  transform: translate(-50%, -58%) scale(1.035);
+}
+
 .product-accent-violet .product-card-visual {
   background: linear-gradient(145deg, #321b61, #7251c9 58%, #c9b6ff);
 }
@@ -9140,6 +9173,10 @@ html[data-theme="double-ninth"] .scene-double-ninth {
 
   .product-card-visual {
     min-height: 190px;
+  }
+
+  .product-card-logo {
+    width: min(38%, 128px);
   }
 
   .product-card-body {

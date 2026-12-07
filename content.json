@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updatedAt": "2026-11-29T18:22:04.586Z",
+  "updatedAt": "2026-12-07T15:16:36.715Z",
   "defaultTheme": "night-city",
   "profile": {
     "avatar": "shared/profile/avatar-mw0xzyqn-0.jpg",
@@ -155,6 +155,20 @@
       ]
     }
   ],
+  "products": [
+    {
+      "id": "product-campus-trace",
+      "title": "学迹 CampusTrace",
+      "description": "把课程项目、科研经历、社团活动和个人作品整理成一份可浏览、可筛选、可分享的学生数字档案。",
+      "url": "https://campus-trace-xqzhcxa9zp2.qoder.zone/",
+      "year": "2026",
+      "category": "学生数字档案",
+      "status": "Qoder 参赛作品",
+      "accent": "emerald",
+      "logo": "shared/products/campus-trace-mark.svg",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
   "albums": [
     {
       "id": "album-6894adc8-55ec-49e2-b524-258f7f194e45",
@@ -178,7 +192,7 @@
         "photo-27b05ff9-41ef-40b3-aa67-658166ec73f3"
       ],
       "createdAt": "2026-11-26T19:18:23.727Z",
-      "updatedAt": "2026-11-29T18:22:04.586Z",
+      "updatedAt": "2026-12-07T15:16:36.608Z",
       "photos": [
         {
           "id": "photo-93a0b233-d33b-4b73-ba38-f1428a27b521",
@@ -276,7 +290,7 @@
         "photo-89575d4e-4d85-4da7-bf5a-e19d17a41959"
       ],
       "createdAt": "2026-11-26T18:36:21.312Z",
-      "updatedAt": "2026-11-29T18:22:04.586Z",
+      "updatedAt": "2026-12-07T15:16:36.608Z",
       "photos": [
         {
           "id": "photo-d2030ed1-c2ac-4098-a2ba-57fc720148b7",
@@ -395,7 +409,7 @@
         "photo-a054b889-9468-4fed-a1c9-bb5299232c1f"
       ],
       "createdAt": "2026-11-18T17:03:29.036Z",
-      "updatedAt": "2026-11-29T18:22:04.586Z",
+      "updatedAt": "2026-12-07T15:16:36.608Z",
       "photos": [
         {
           "id": "photo-5fe3efba-d5d1-4578-b09b-42037541e4a0",
@@ -658,7 +672,7 @@
         "photo-0bdb540b-fa1e-4ba5-9df1-0892af387fee"
       ],
       "createdAt": "2026-11-03T17:36:01.174Z",
-      "updatedAt": "2026-11-29T18:22:04.586Z",
+      "updatedAt": "2026-12-07T15:16:36.608Z",
       "photos": [
         {
           "id": "photo-0f352f44-30bf-4438-9cd8-58976664f447",
@@ -707,7 +721,7 @@
         "photo-b1132b50-6d93-4226-a93f-94a7518cef7b"
       ],
       "createdAt": "2026-11-03T17:32:08.135Z",
-      "updatedAt": "2026-11-29T18:22:04.586Z",
+      "updatedAt": "2026-12-07T15:16:36.608Z",
       "photos": [
         {
           "id": "photo-3bd6e990-9dc6-4529-93ad-ff57cabde577",
@@ -770,7 +784,7 @@
         "photo-5c81d007-a6ca-4928-8f07-5e392727d3d3"
       ],
       "createdAt": "2026-11-03T17:19:27.009Z",
-      "updatedAt": "2026-11-29T18:22:04.586Z",
+      "updatedAt": "2026-12-07T15:16:36.608Z",
       "photos": [
         {
           "id": "photo-5fadf840-c12d-4a3f-a843-e669782e97db",
@@ -1106,7 +1120,7 @@
     "manifest": "shared/reports/report-data.enc",
     "visitorSalt": "dNkZ/DrNqXTpPm92An03UA==",
     "visitorWrap": "zF+JpJev50cnXQKDRFGrBok3WwstLPpqXmhlg7IWUuacFVyJ6hf+hXu80OFGMd8OPIg7y5qOWE1p6906",
-    "adminSalt": "dzJ2+i7QFeulv7GjWxMSHA==",
-    "adminWrap": "XddOgcl5A2oJXvec1nPrC0edEBFsxX9GxGYH8g6esErUBXkHZTifmyU8TwU5WoqRDQsgSMbl1kqM7Zif"
+    "adminSalt": "wnGzQcV9CxVnm5db1QdDLQ==",
+    "adminWrap": "u5OFon6ML4U3Fa2ipe7eYLheO842LYZG5QDz5CeU/qM600SiTn8mrT+7QSpqxW53FrlAY5ewPjIcicY9"
   }
 }
